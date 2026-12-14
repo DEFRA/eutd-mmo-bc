@@ -17,6 +17,7 @@ async function startServer() {
     const logger = createLogger()
     logger.info('Server failed to start :(')
     logger.error(error)
+    return undefined
   }
 }
 

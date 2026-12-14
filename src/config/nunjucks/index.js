@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url'
-import path from 'path'
+import path from 'node:path'
 import nunjucks from 'nunjucks'
 import hapiVision from '@hapi/vision'
 
-import { config } from '~/src/config/index.js'
+import { config } from '../index.js'
 import { context } from './context/index.js'
 import * as filters from './filters/index.js'
 import * as globals from './globals.js'
@@ -40,7 +40,7 @@ export const nunjucksConfig = {
          */
         compile(src, options) {
           const template = nunjucks.compile(src, options.environment)
-          return (context) => template.render(context)
+          return (templateContext) => template.render(templateContext)
         }
       }
     },

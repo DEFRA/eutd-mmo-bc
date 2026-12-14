@@ -1,15 +1,17 @@
+import { constants } from 'node:http2'
+
 /**
  * @param {number} statusCode
  */
 function statusCodeMessage(statusCode) {
   switch (true) {
-    case statusCode === 404:
+    case statusCode === constants.HTTP_STATUS_NOT_FOUND:
       return 'Page not found'
-    case statusCode === 403:
+    case statusCode === constants.HTTP_STATUS_FORBIDDEN:
       return 'Forbidden'
-    case statusCode === 401:
+    case statusCode === constants.HTTP_STATUS_UNAUTHORIZED:
       return 'Unauthorized'
-    case statusCode === 400:
+    case statusCode === constants.HTTP_STATUS_BAD_REQUEST:
       return 'Bad Request'
     default:
       return 'Something went wrong'

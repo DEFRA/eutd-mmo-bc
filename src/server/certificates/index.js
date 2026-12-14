@@ -25,136 +25,148 @@ export const certificates = {
   plugin: {
     name: 'certificates',
     register(server) {
-      server.route({
-        method: 'GET',
-        path: '/certificates',
-        options: {
-          auth: {
-            mode: 'try'
-          }
-        },
-        ...certificatesController
-      })
-
-      server.route({
-        method: 'GET',
-        path: '/certificates/{certificateNumber}',
-        options: {
-          ...validateCertificate,
-          auth: {
-            mode: 'try'
-          },
-          description:
-            'Validate an Export Certificate by providing an Certificate Number',
-          plugins: {
-            'hapi-swagger': {
-              id: 'validateCertificate',
-              responses: validHttpStatuses
-            }
-          },
-          tags: ['api', ' Validation'],
-          validate: {
-            params: Joi.object({
-              certificateNumber: Joi.string()
-                .required()
-                .description('The Certificate Number to validate')
-            })
-          }
-        }
-      })
-
-      server.route({
-        method: 'GET',
-        path: '/api/certificates',
-        options: {
-          ...getCertificates,
-          auth: apiKeyAuthStrategy,
-          description:
-            'List all Export Certificates registered within the system',
-          plugins: {
-            'hapi-swagger': {
-              responses: getHttpStatuses,
-              id: 'listCertificate'
-            }
-          },
-          tags: apiTags
-        }
-      })
-
-      server.route({
-        method: 'PUT',
-        path: '/api/certificates/{certificateNumber}',
-        options: {
-          ...updateCertificateDetails,
-          auth: apiKeyAuthStrategy,
-          description: 'Include details of an Export Certificate',
-          notes: 'The Certificate Number to include',
-          plugins: {
-            'hapi-swagger': {
-              responses: httpStatuses,
-              id: 'includeCertificateDetails'
-            }
-          },
-          tags: apiTags,
-          validate: {
-            params: Joi.object({
-              certificateNumber: Joi.string().required()
-            }),
-            payload: Joi.object({
-              certNumber: certNumberJoi,
-              timestamp: timestampJoi,
-              status: Joi.string().example('COMPLETE')
-            }).label('Paylod')
-          }
-        }
-      })
-
-      server.route({
-        method: 'PUT',
-        path: '/api/certificates',
-        options: {
-          ...updateCertificatesDetails,
-          auth: apiKeyAuthStrategy,
-          description: 'Include details of Export Certificates',
-          notes: 'The Certificate Numbers to include',
-          plugins: {
-            'hapi-swagger': {
-              responses: httpStatuses,
-              id: 'includeCertificateDetails'
-            }
-          },
-          tags: apiTags,
-          validate: {
-            payload: Joi.array()
-          }
-        }
-      })
-
-      server.route({
-        method: 'DELETE',
-        path: '/api/certificates/{certificateNumber}',
-        options: {
-          ...removeCertificateDetails,
-          auth: apiKeyAuthStrategy,
-          description: 'Remove details of an Export Certificate',
-          notes: 'The Certificate Number to include',
-          plugins: {
-            'hapi-swagger': {
-              responses: httpStatuses,
-              payloadType: 'form',
-              id: 'removeCertificateDetails'
-            }
-          },
-          tags: apiTags,
-          validate: {
-            params: Joi.object({
-              certificateNumber: Joi.string().required()
-            })
-          }
-        }
-      })
+      registerPublicRoutes(server)
+      registerListRoute(server)
+      registerUpdateRoutes(server)
+      registerRemoveRoute(server)
     }
   }
+}
+
+function registerPublicRoutes(server) {
+  server.route({
+    method: 'GET',
+    path: '/certificates',
+    options: {
+      auth: {
+        mode: 'try'
+      }
+    },
+    ...certificatesController
+  })
+
+  server.route({
+    method: 'GET',
+    path: '/certificates/{certificateNumber}',
+    options: {
+      ...validateCertificate,
+      auth: {
+        mode: 'try'
+      },
+      description:
+        'Validate an Export Certificate by providing an Certificate Number',
+      plugins: {
+        'hapi-swagger': {
+          id: 'validateCertificate',
+          responses: validHttpStatuses
+        }
+      },
+      tags: ['api', ' Validation'],
+      validate: {
+        params: Joi.object({
+          certificateNumber: Joi.string()
+            .required()
+            .description('The Certificate Number to validate')
+        })
+      }
+    }
+  })
+}
+
+function registerListRoute(server) {
+  server.route({
+    method: 'GET',
+    path: '/api/certificates',
+    options: {
+      ...getCertificates,
+      auth: apiKeyAuthStrategy,
+      description: 'List all Export Certificates registered within the system',
+      plugins: {
+        'hapi-swagger': {
+          responses: getHttpStatuses,
+          id: 'listCertificate'
+        }
+      },
+      tags: apiTags
+    }
+  })
+}
+
+function registerUpdateRoutes(server) {
+  server.route({
+    method: 'PUT',
+    path: '/api/certificates/{certificateNumber}',
+    options: {
+      ...updateCertificateDetails,
+      auth: apiKeyAuthStrategy,
+      description: 'Include details of an Export Certificate',
+      notes: 'The Certificate Number to include',
+      plugins: {
+        'hapi-swagger': {
+          responses: httpStatuses,
+          id: 'includeCertificateDetails'
+        }
+      },
+      tags: apiTags,
+      validate: {
+        params: Joi.object({
+          certificateNumber: Joi.string().required()
+        }),
+        payload: Joi.object({
+          certNumber: certNumberJoi,
+          timestamp: timestampJoi,
+          status: Joi.string().example('COMPLETE')
+        }).label('Paylod')
+      }
+    }
+  })
+
+  server.route({
+    method: 'PUT',
+    path: '/api/certificates',
+    options: {
+      ...updateCertificatesDetails,
+      auth: apiKeyAuthStrategy,
+      description: 'Include details of Export Certificates',
+      notes: 'The Certificate Numbers to include',
+      plugins: {
+        'hapi-swagger': {
+          responses: httpStatuses,
+          id: 'includeCertificateDetails'
+        }
+      },
+      tags: apiTags,
+      validate: {
+        payload: Joi.array()
+      }
+    }
+  })
+}
+
+function registerRemoveRoute(server) {
+  server.route({
+    method: 'DELETE',
+    path: '/api/certificates/{certificateNumber}',
+    options: {
+      ...removeCertificateDetails,
+      auth: apiKeyAuthStrategy,
+      description: 'Remove details of an Export Certificate',
+      notes: 'The Certificate Number to include',
+      plugins: {
+        'hapi-swagger': {
+          responses: httpStatuses,
+          payloadType: 'form',
+          id: 'removeCertificateDetails'
+        }
+      },
+      tags: apiTags,
+      validate: {
+        params: Joi.object({
+          certificateNumber: Joi.string().required()
+        })
+      }
+    }
+  })
 }
 
 const exportCertificateDetailsModel = Joi.object({
