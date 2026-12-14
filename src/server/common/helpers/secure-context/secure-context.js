@@ -18,13 +18,13 @@ export const secureContext = {
           server.logger.info('Could not find any TRUSTSTORE_ certificates')
         }
 
-        const secureContext = originalCreateSecureContext(options)
+        const newSecureContext = originalCreateSecureContext(options)
 
         trustStoreCerts.forEach((cert) => {
-          secureContext.context.addCACert(cert)
+          newSecureContext.context.addCACert(cert)
         })
 
-        return secureContext
+        return newSecureContext
       }
 
       server.decorate('server', 'secureContext', tls.createSecureContext, {

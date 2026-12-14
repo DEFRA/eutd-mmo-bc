@@ -1,4 +1,4 @@
-import path from 'path'
+import path from 'node:path'
 import { config } from '~/src/config/index.js'
 import { getCacheEngine } from '~/src/server/common/helpers/session-cache/cache-engine.js'
 

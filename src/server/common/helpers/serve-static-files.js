@@ -1,3 +1,4 @@
+import { constants } from 'node:http2'
 import { config } from '~/src/config/index.js'
 
 /**
@@ -18,8 +19,11 @@ export const serveStaticFiles = {
           },
           method: 'GET',
           path: '/favicon.ico',
-          handler(request, h) {
-            return h.response().code(204).type('image/x-icon')
+          handler(_request, h) {
+            return h
+              .response()
+              .code(constants.HTTP_STATUS_NO_CONTENT)
+              .type('image/x-icon')
           }
         },
         {

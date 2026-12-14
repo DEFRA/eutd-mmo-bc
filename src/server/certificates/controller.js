@@ -1,3 +1,4 @@
+import { constants } from 'node:http2'
 import {
   getCertificateDetails,
   uploadCertificateDetails,
@@ -55,7 +56,7 @@ export const validateCertificate = {
 
 export const getCertificates = {
   async handler(request) {
-    return await getList(request)
+    return getList(request)
   }
 }
 
@@ -68,7 +69,7 @@ export const updateCertificateDetails = {
         .response(
           `Error updating certificate ${request.params.certificateNumber} ${result.error}`
         )
-        .code(400)
+        .code(constants.HTTP_STATUS_BAD_REQUEST)
     } else {
       return h.response(`Success`)
     }
@@ -100,7 +101,7 @@ export const removeCertificateDetails = {
     if (!result) {
       return h
         .response(`Error removing certificate ${certificateNumber}`)
-        .code(400)
+        .code(constants.HTTP_STATUS_BAD_REQUEST)
     } else {
       return h.response(`Success`)
     }

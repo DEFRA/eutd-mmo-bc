@@ -39,7 +39,7 @@ export const getCertificateDetails = async (request, certNumber) => {
 }
 
 export const getList = async (request) => {
-  return await download(request.s3, BUCKET_FILENAME)
+  return download(request.s3, BUCKET_FILENAME)
 }
 
 const checkCertificateNumber = (certNumber) => {
@@ -92,11 +92,7 @@ export const uploadCertificateDetails = async (
     }
   }
 
-  return await upload(
-    request.s3,
-    BUCKET_FILENAME,
-    JSON.stringify(newCertificateList)
-  )
+  return upload(request.s3, BUCKET_FILENAME, JSON.stringify(newCertificateList))
 }
 const checkForUploadErrors = (existingCertificate, newCertificate) => {
   if (newCertificate.status === 'VOID') {
@@ -136,5 +132,5 @@ export const removeDocument = async (request, certificateNumber) => {
     (entry) => entry.certNumber !== certificateNumber
   )
 
-  return await upload(request.s3, BUCKET_FILENAME, JSON.stringify(filteredList))
+  return upload(request.s3, BUCKET_FILENAME, JSON.stringify(filteredList))
 }
